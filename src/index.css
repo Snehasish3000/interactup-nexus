@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas-rgb: 247 245 240;
+  --bg-surface-rgb: 255 255 255;
+  --bg-elevated-rgb: 239 235 227;
+  --text-primary-rgb: 11 15 25;
+  --text-secondary-rgb: 63 71 86;
+  --text-tertiary-rgb: 102 112 133;
+  --lens-accent-rgb: 255 92 27;
+
+  --border-line: rgba(11, 15, 25, 0.12);
+  --border-strong: rgba(11, 15, 25, 0.24);
+  --grid-dot: rgba(11, 15, 25, 0.08);
+  --lens-accent: #ff5c1b;
+  --lens-accent-soft: rgba(255, 92, 27, 0.11);
+  --lens-accent-border: rgba(255, 92, 27, 0.34);
+}
+
+.dark {
+  --bg-canvas-rgb: 7 10 18;
+  --bg-surface-rgb: 14 19 32;
+  --bg-elevated-rgb: 20 27 45;
+  --text-primary-rgb: 244 246 251;
+  --text-secondary-rgb: 176 185 204;
+  --text-tertiary-rgb: 125 136 158;
+
+  --border-line: rgba(244, 246, 251, 0.11);
+  --border-strong: rgba(244, 246, 251, 0.22);
+  --grid-dot: rgba(244, 246, 251, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: rgb(var(--bg-canvas-rgb));
+  color: rgb(var(--text-primary-rgb));
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: rgb(var(--bg-canvas-rgb));
+  color: rgb(var(--text-primary-rgb));
+  overflow-x: clip;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+@layer utilities {
+  .architect-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-dot) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-dot) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .lens-pill-active {
+    background-color: var(--lens-accent);
+    color: #ffffff;
+  }
+
+  .lens-badge {
+    background-color: var(--lens-accent-soft);
+    border: 1px solid var(--lens-accent-border);
+    color: var(--lens-accent);
+  }
+
+  .hairline {
+    border-color: var(--border-line);
+  }
+
+  .hairline-strong {
+    border-color: var(--border-strong);
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0b0f19 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
